@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The tray flyout (DESIGN.md section 8), Kabelpost's panel and the Windows 11
+    Quick Settings flyout's look: acrylic, the instances with their state, New
+    instance, and a footer with "open" and the gear.
+-->
+<Window
+    x:Class="Multivy.FlyoutWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Multivy">
+
+    <Window.SystemBackdrop>
+        <DesktopAcrylicBackdrop />
+    </Window.SystemBackdrop>
+
+    <!-- Takes focus whenever the panel opens, and draws nothing for it, so a
+         panel opened by mouse has no keyboard focus rectangle on its first row. -->
+    <ContentControl x:Name="FocusSink"
+                    IsTabStop="True"
+                    UseSystemFocusVisuals="False"
+                    HorizontalContentAlignment="Stretch"
+                    VerticalContentAlignment="Stretch">
+        <StackPanel x:Name="Panel" Width="320">
+
+            <StackPanel Padding="4,12,4,8" Background="{ThemeResource FlyoutSurfaceBrush}">
+                <TextBlock Text="Instances"
+                           Margin="12,0,12,6"
+                           Style="{StaticResource BodyStrongTextBlockStyle}" />
+
+                <ScrollViewer x:Name="RowsScroller" VerticalScrollBarVisibility="Auto">
+                    <StackPanel x:Name="Rows" />
+                </ScrollViewer>
+
+                <TextBlock x:Name="Status"
+                           Margin="12,6,12,6"
+                           TextWrapping="Wrap"
+                           Style="{StaticResource CaptionTextBlockStyle}"
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+            </StackPanel>
+
+            <!-- The footer strip Quick Settings has under its controls. -->
+            <Grid Height="48"
+                  Padding="8,0,8,0"
+                  Background="{ThemeResource FlyoutFooterBrush}"
+                  BackgroundSizing="OuterBorderEdge"
+                  BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
+                  BorderThickness="0,1,0,0">
+                <Grid.Resources>
+                    <StaticResource x:Key="ButtonBackground" ResourceKey="SubtleFillColorTransparentBrush" />
+                    <StaticResource x:Key="ButtonBackgroundPointerOver" ResourceKey="SubtleFillColorSecondaryBrush" />
+                    <StaticResource x:Key="ButtonBackgroundPressed" ResourceKey="SubtleFillColorTertiaryBrush" />
+                    <StaticResource x:Key="ButtonBorderBrush" ResourceKey="SubtleFillColorTransparentBrush" />
+                    <StaticResource x:Key="ButtonBorderBrushPointerOver" ResourceKey="SubtleFillColorTransparentBrush" />
+                    <StaticResource x:Key="ButtonBorderBrushPressed" ResourceKey="SubtleFillColorTransparentBrush" />
+                </Grid.Resources>
+
+                <Button x:Name="OpenButton"
+                        ToolTipService.ToolTip="Open Multivy"
+                        AutomationProperties.Name="Open Multivy"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Center"
+                        Style="{StaticResource SubtleButton}">
+                    <FontIcon Glyph="&#xE8A7;" FontSize="16" />
+                </Button>
+
+                <Button x:Name="SettingsButton"
+                        ToolTipService.ToolTip="Settings"
+                        AutomationProperties.Name="Settings"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        Style="{StaticResource SubtleButton}">
+                    <FontIcon Glyph="&#xE713;" FontSize="16" />
+                </Button>
+            </Grid>
+        </StackPanel>
+    </ContentControl>
+</Window>

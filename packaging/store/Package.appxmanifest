@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The Microsoft Store package: the same files the build folder holds, packed
+  as an MSIX by build.ps1 -Store, which fills in $Version$ and $Architecture$.
+
+  The identity is a development one until the name is reserved in Partner
+  Center (M6); then Name, Publisher and PublisherDisplayName become exactly
+  the values Partner Center gives.
+-->
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:uap3="http://schemas.microsoft.com/appx/manifest/uap/windows10/3"
+  xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  IgnorableNamespaces="uap uap3 desktop rescap">
+
+  <Identity
+    Name="Multivy.Dev"
+    Publisher="CN=Multivy Development"
+    Version="$Version$"
+    ProcessorArchitecture="$Architecture$" />
+
+  <Properties>
+    <DisplayName>Multivy</DisplayName>
+    <PublisherDisplayName>Multivy Development</PublisherDisplayName>
+    <Logo>Images\StoreLogo.png</Logo>
+  </Properties>
+
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.17763.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+
+  <Resources>
+    <Resource Language="en-US" />
+  </Resources>
+
+  <Applications>
+    <Application Id="Multivy" Executable="Multivy.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements
+        DisplayName="Multivy"
+        Description="A place of their own for AI agents, out of your way."
+        BackgroundColor="transparent"
+        Square150x150Logo="Images\Square150x150Logo.png"
+        Square44x44Logo="Images\Square44x44Logo.png" />
+
+      <Extensions>
+        <!-- Start with Windows, in the tray. -->
+        <desktop:Extension Category="windows.startupTask" Executable="Multivy.exe" EntryPoint="Windows.FullTrustApplication">
+          <desktop:StartupTask TaskId="Multivy" Enabled="true" DisplayName="Multivy" />
+        </desktop:Extension>
+
+        <!-- multivy-mcp: what MCP clients start (DESIGN.md section 14). -->
+        <uap3:Extension Category="windows.appExecutionAlias" Executable="Multivy.exe" EntryPoint="Windows.FullTrustApplication">
+          <uap3:AppExecutionAlias>
+            <desktop:ExecutionAlias Alias="multivy-mcp.exe" />
+          </uap3:AppExecutionAlias>
+        </uap3:Extension>
+
+        <!-- multivy: what an instance's Start menu shortcut and taskbar pin start
+             (Multivy.exe --open=<id>, Native/StartMenu.h). -->
+        <uap3:Extension Category="windows.appExecutionAlias" Executable="Multivy.exe" EntryPoint="Windows.FullTrustApplication">
+          <uap3:AppExecutionAlias>
+            <desktop:ExecutionAlias Alias="multivy.exe" />
+          </uap3:AppExecutionAlias>
+        </uap3:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+
+  <Capabilities>
+    <rescap:Capability Name="runFullTrust" />
+  </Capabilities>
+</Package>

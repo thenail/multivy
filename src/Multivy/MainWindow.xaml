@@ -1,0 +1,385 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The main window, laid out as Windows 11 Settings is (DESIGN.md section 8):
+    the instances down the left, New instance under them and Settings at the
+    foot, the content on the right, everything on Mica.
+
+    The pages are panels in one grid, shown one at a time, as in Kabelpost.
+    An instance's page has its view - where its windows are kept - and its
+    taskbar under it.
+-->
+<Window
+    x:Class="Multivy.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Multivy"
+    Title="Multivy">
+
+    <Window.SystemBackdrop>
+        <MicaBackdrop />
+    </Window.SystemBackdrop>
+
+    <Grid x:Name="Root">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <TitleBar x:Name="AppTitleBar"
+                  Title="Multivy"
+                  IsBackButtonVisible="False"
+                  IsPaneToggleButtonVisible="False" />
+
+        <NavigationView x:Name="Nav"
+                        Grid.Row="1"
+                        PaneDisplayMode="Left"
+                        IsBackButtonVisible="Collapsed"
+                        IsSettingsVisible="False"
+                        IsPaneToggleButtonVisible="False"
+                        OpenPaneLength="280">
+            <!-- The instances go between the header and New instance, from code. -->
+            <NavigationView.MenuItems>
+                <NavigationViewItemHeader x:Name="InstancesHeader" Content="Instances" />
+                <NavigationViewItem x:Name="NewItem" Content="New instance" Tag="new">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE710;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+            </NavigationView.MenuItems>
+            <NavigationView.FooterMenuItems>
+                <NavigationViewItem x:Name="SettingsItem" Content="Settings" Tag="settings">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE713;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+            </NavigationView.FooterMenuItems>
+
+            <Grid>
+                <!-- No instance yet. -->
+                <StackPanel x:Name="EmptyPanel"
+                            MaxWidth="460"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Spacing="12">
+                    <FontIcon Glyph="&#xE7C4;" FontSize="48" HorizontalAlignment="Center"
+                              Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock Text="No instances yet" Style="{StaticResource SubtitleTextBlockStyle}"
+                               HorizontalAlignment="Center" />
+                    <TextBlock Style="{StaticResource SecondaryText}" TextWrapping="Wrap" TextAlignment="Center"
+                               Text="An instance is a place for an AI agent to work: its own apps, kept inside Multivy's window, out of your way." />
+                    <Button x:Name="EmptyNewButton" Content="New instance" HorizontalAlignment="Center"
+                            Style="{StaticResource AccentButtonStyle}" />
+                </StackPanel>
+
+                <!-- New instance. -->
+                <ScrollViewer x:Name="NewPanel" Visibility="Collapsed">
+                    <StackPanel MaxWidth="1000" Margin="40,8,40,40">
+                        <TextBlock Text="New instance" Style="{StaticResource PageTitle}" />
+                        <TextBlock Style="{StaticResource SecondaryText}" TextWrapping="Wrap" Margin="0,0,0,8"
+                                   Text="Its taskbar starts with the apps pinned to your own. Anything you start from it opens in the instance." />
+
+                        <Border Style="{StaticResource Card}">
+                            <Grid ColumnSpacing="16">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="320" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Name" />
+                                    <TextBlock Style="{StaticResource SecondaryText}" Text="For example the game or app it is for." />
+                                </StackPanel>
+                                <TextBox x:Name="NewName" Grid.Column="1" PlaceholderText="Ashen Souls" MaxLength="40"
+                                         VerticalAlignment="Center" />
+                            </Grid>
+                        </Border>
+
+                        <Border Style="{StaticResource Card}">
+                            <Grid ColumnSpacing="16">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="480" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Folder (optional)" />
+                                    <TextBlock Style="{StaticResource SecondaryText}" TextWrapping="Wrap"
+                                               Text="A Unity project or a repo. VS Code opens it, and apps start in it." />
+                                </StackPanel>
+                                <Grid Grid.Column="1" ColumnSpacing="8" VerticalAlignment="Center">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox x:Name="NewFolder" PlaceholderText="C:\Dev\..." />
+                                    <Button x:Name="BrowseButton" Grid.Column="1" Content="Browse" />
+                                    <DropDownButton x:Name="UnityProjectButton" Grid.Column="2" Content="Unity project"
+                                                    ToolTipService.ToolTip="A project from Unity Hub's list">
+                                        <DropDownButton.Flyout>
+                                            <MenuFlyout x:Name="UnityProjectMenu" Placement="BottomEdgeAlignedRight" />
+                                        </DropDownButton.Flyout>
+                                    </DropDownButton>
+                                </Grid>
+                            </Grid>
+                        </Border>
+
+                        <CheckBox x:Name="OpenNowCheck" Margin="0,8,0,0" IsChecked="True" Visibility="Collapsed"
+                                  Content="Open Unity and VS Code in it now" />
+
+                        <StackPanel Orientation="Horizontal" Spacing="12" Margin="0,12,0,0">
+                            <Button x:Name="CreateButton" Content="Create" Style="{StaticResource AccentButtonStyle}" MinWidth="120" />
+                            <TextBlock x:Name="NewProblem" VerticalAlignment="Center"
+                                       Foreground="{ThemeResource SystemFillColorCriticalBrush}" />
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!-- An instance: its header, its view and its taskbar (InstancePage). -->
+                <local:InstancePage x:Name="InstancePanel" Visibility="Collapsed" Margin="24,8,24,16" />
+
+                <ScrollViewer x:Name="SettingsPanel" Visibility="Collapsed">
+                    <StackPanel MaxWidth="1000" Margin="40,8,40,40">
+                        <TextBlock Text="Settings" Style="{StaticResource PageTitle}" />
+
+                        <TextBlock Text="AI" Style="{StaticResource GroupHeader}" />
+                        <Border Style="{StaticResource Card}">
+                            <Grid ColumnSpacing="16">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Let AI agents use Multivy" />
+                                    <TextBlock Style="{StaticResource SecondaryText}" TextWrapping="Wrap"
+                                               Text="Claude Code and other MCP clients in an instance get tools to see and drive that instance's apps - without the real mouse or keyboard." />
+                                </StackPanel>
+                                <ToggleSwitch x:Name="McpEnabled" Grid.Column="1" OnContent="" OffContent="" MinWidth="0"
+                                              AutomationProperties.Name="Let AI agents use Multivy" VerticalAlignment="Center" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource Card}">
+                            <Grid ColumnSpacing="16">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="See the instance" />
+                                    <TextBlock Style="{StaticResource SecondaryText}" TextWrapping="Wrap"
+                                               Text="Its windows, pictures of them, and their UI Automation trees." />
+                                </StackPanel>
+                                <ToggleSwitch x:Name="McpSee" Grid.Column="1" OnContent="" OffContent="" MinWidth="0"
+                                              AutomationProperties.Name="See the instance" VerticalAlignment="Center" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource Card}">
+                            <Grid ColumnSpacing="16">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Act in its apps" />
+                                    <TextBlock Style="{StaticResource SecondaryText}" TextWrapping="Wrap"
+                                               Text="Press buttons, type into fields, select, expand and scroll - through UI Automation, within the instance only." />
+                                </StackPanel>
+                                <ToggleSwitch x:Name="McpAct" Grid.Column="1" OnContent="" OffContent="" MinWidth="0"
+                                              AutomationProperties.Name="Act in its apps" VerticalAlignment="Center" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource Card}">
+                            <Grid ColumnSpacing="16">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Answer dialogs" />
+                                    <TextBlock Style="{StaticResource SecondaryText}" TextWrapping="Wrap"
+                                               Text="List the dialogs waiting in the instance, and press their buttons." />
+                                </StackPanel>
+                                <ToggleSwitch x:Name="McpDialogs" Grid.Column="1" OnContent="" OffContent="" MinWidth="0"
+                                              AutomationProperties.Name="Answer dialogs" VerticalAlignment="Center" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource Card}">
+                            <Grid ColumnSpacing="16">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Unity Editor" />
+                                    <TextBlock Style="{StaticResource SecondaryText}" TextWrapping="Wrap"
+                                               Text="Compile, read errors and logs, run tests, Play mode, menu items - through the editor bridge." />
+                                </StackPanel>
+                                <ToggleSwitch x:Name="McpUnityEditor" Grid.Column="1" OnContent="" OffContent="" MinWidth="0"
+                                              AutomationProperties.Name="Unity Editor" VerticalAlignment="Center" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource Card}">
+                            <Grid ColumnSpacing="16">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="The game" />
+                                    <TextBlock Style="{StaticResource SecondaryText}" TextWrapping="Wrap"
+                                               Text="Drive the game in Play mode: its UI, clicks, text, pictures from its camera." />
+                                </StackPanel>
+                                <ToggleSwitch x:Name="McpUnityGame" Grid.Column="1" OnContent="" OffContent="" MinWidth="0"
+                                              AutomationProperties.Name="The game" VerticalAlignment="Center" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource Card}">
+                            <Grid ColumnSpacing="16">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Test runs" />
+                                    <TextBlock Style="{StaticResource SecondaryText}" TextWrapping="Wrap"
+                                               Text="Run what it builds - programs, Unity players, packaged apps - on the instance's hidden test desktop, out of your way." />
+                                </StackPanel>
+                                <ToggleSwitch x:Name="McpTests" Grid.Column="1" OnContent="" OffContent="" MinWidth="0"
+                                              AutomationProperties.Name="Test runs" VerticalAlignment="Center" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource Card}">
+                            <Grid ColumnSpacing="16">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Start and close apps" />
+                                    <TextBlock Style="{StaticResource SecondaryText}" TextWrapping="Wrap"
+                                               Text="Start the apps on the instance's taskbar in it, and close its windows." />
+                                </StackPanel>
+                                <ToggleSwitch x:Name="McpLaunch" Grid.Column="1" OnContent="" OffContent="" MinWidth="0"
+                                              AutomationProperties.Name="Start and close apps" VerticalAlignment="Center" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource Card}">
+                            <Grid ColumnSpacing="16">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Stop the instance" />
+                                    <TextBlock Style="{StaticResource SecondaryText}" TextWrapping="Wrap"
+                                               Text="Stop the whole instance. Off unless you want it." />
+                                </StackPanel>
+                                <ToggleSwitch x:Name="McpStop" Grid.Column="1" OnContent="" OffContent="" MinWidth="0"
+                                              AutomationProperties.Name="Stop the instance" VerticalAlignment="Center" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource Card}">
+                            <Grid ColumnSpacing="16">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Show agents' cursors" />
+                                    <TextBlock Style="{StaticResource SecondaryText}" TextWrapping="Wrap"
+                                               Text="Each AI agent's pointer, with its name, over the instance it works in. Never the real mouse." />
+                                </StackPanel>
+                                <ToggleSwitch x:Name="McpShowCursors" Grid.Column="1" OnContent="" OffContent="" MinWidth="0"
+                                              AutomationProperties.Name="Show agents' cursors" VerticalAlignment="Center" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource Card}">
+                            <Grid ColumnSpacing="16">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Agents wait while I work" />
+                                    <TextBlock Style="{StaticResource SecondaryText}" TextWrapping="Wrap"
+                                               Text="An agent doesn't act in an app while you are using that app." />
+                                </StackPanel>
+                                <ToggleSwitch x:Name="McpWaitForUser" Grid.Column="1" OnContent="" OffContent="" MinWidth="0"
+                                              AutomationProperties.Name="Agents wait while I work" VerticalAlignment="Center" />
+                            </Grid>
+                        </Border>
+
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel Spacing="8">
+                                <TextBlock Text="Connect Claude Code" />
+                                <TextBlock Style="{StaticResource SecondaryText}" TextWrapping="Wrap"
+                                           Text="Run this once in a terminal. It works in every instance: Multivy's server finds the instance it runs in." />
+                                <Grid ColumnSpacing="8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox x:Name="McpCommand" IsReadOnly="True" FontFamily="Cascadia Mono, Consolas"
+                                             AutomationProperties.Name="The command" />
+                                    <Button x:Name="CopyMcpCommand" Grid.Column="1" Content="Copy" />
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel Spacing="8">
+                                <TextBlock Text="For a project's CLAUDE.md" />
+                                <TextBlock Style="{StaticResource SecondaryText}" TextWrapping="Wrap"
+                                           Text="Paste this into the CLAUDE.md of a project the AI works on in an instance: it tells the AI how to work beside you." />
+                                <TextBox x:Name="ClaudeSection" IsReadOnly="True" TextWrapping="Wrap" AcceptsReturn="True"
+                                         MaxHeight="220" AutomationProperties.Name="The CLAUDE.md section" />
+                                <Button x:Name="CopyClaudeSection" Content="Copy" HorizontalAlignment="Left" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel Spacing="8">
+                                <Grid>
+                                    <TextBlock Text="Activity" VerticalAlignment="Center" />
+                                    <Button x:Name="RefreshActivity" Content="Refresh" HorizontalAlignment="Right" />
+                                </Grid>
+                                <TextBlock Style="{StaticResource SecondaryText}" TextWrapping="Wrap"
+                                           Text="The latest tools AI agents used, newest first." />
+                                <StackPanel x:Name="ActivityList" Spacing="2" />
+                            </StackPanel>
+                        </Border>
+
+                        <TextBlock Text="About" Style="{StaticResource GroupHeader}" />
+                        <Border Style="{StaticResource Card}">
+                            <Grid ColumnSpacing="16">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <FontIcon Glyph="&#xE7C4;" FontSize="28" VerticalAlignment="Center"
+                                          Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                    <TextBlock x:Name="AboutTitle" Text="Multivy" />
+                                    <TextBlock x:Name="AboutDetail" Style="{StaticResource SecondaryText}" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <Border Style="{StaticResource Card}">
+                            <Grid ColumnSpacing="16">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Quit Multivy" />
+                                    <TextBlock Style="{StaticResource SecondaryText}" TextWrapping="Wrap"
+                                               Text="Closes this window and removes the icon from the taskbar. Running instances keep running." />
+                                </StackPanel>
+                                <Button x:Name="QuitButton" Grid.Column="1" Content="Quit" VerticalAlignment="Center" />
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+        </NavigationView>
+    </Grid>
+</Window>

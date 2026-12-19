@@ -1,0 +1,11 @@
+{
+  "name": "com.multivy.bridge",
+  "version": "0.3.0",
+  "displayName": "Multivy Bridge",
+  "description": "Lets an AI agent drive a running player over localhost (click uGUI elements, screenshot, read the log, call game commands) without touching the real mouse. Dormant unless the player is started with -multivy.",
+  "unity": "6000.0",
+  "dependencies": {
+    "com.unity.ugui": "2.0.0",
+    "com.unity.test-framework": "1.4.0"
+  }
+}

@@ -1,0 +1,22 @@
+{
+    "name": "Multivy.Bridge.Editor",
+    "rootNamespace": "Multivy",
+    "references": [
+        "Multivy.Bridge",
+        "UnityEditor.TestRunner",
+        "UnityEngine.TestRunner"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "!MULTIVY_BRIDGE_DISABLE"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

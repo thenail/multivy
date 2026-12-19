@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Based on Visual Studio's "WinUI Blank App (C++/WinRT)" template, changed to
+  run UNPACKAGED (a plain .exe, no MSIX), as Kabelpost does: the same build is
+  run from the build folder and - packed by build.ps1 -Store - from the Store.
+-->
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <PackagesDir>$(MSBuildThisFileDirectory)..\..\packages\</PackagesDir>
+  </PropertyGroup>
+  <Import Project="$(PackagesDir)Microsoft.Windows.CppWinRT.3.0.260818.1\build\native\Microsoft.Windows.CppWinRT.props" Condition="Exists('$(PackagesDir)Microsoft.Windows.CppWinRT.3.0.260818.1\build\native\Microsoft.Windows.CppWinRT.props')" />
+  <Import Project="$(PackagesDir)Microsoft.Windows.SDK.BuildTools.10.0.28000.2705\build\Microsoft.Windows.SDK.BuildTools.props" Condition="Exists('$(PackagesDir)Microsoft.Windows.SDK.BuildTools.10.0.28000.2705\build\Microsoft.Windows.SDK.BuildTools.props')" />
+  <Import Project="$(PackagesDir)Microsoft.Windows.SDK.BuildTools.MSIX.1.7.251221100\build\Microsoft.Windows.SDK.BuildTools.MSIX.props" Condition="Exists('$(PackagesDir)Microsoft.Windows.SDK.BuildTools.MSIX.1.7.251221100\build\Microsoft.Windows.SDK.BuildTools.MSIX.props')" />
+  <Import Project="$(PackagesDir)Microsoft.WindowsAppSDK.Base.2.0.4\build\native\Microsoft.WindowsAppSDK.Base.props" Condition="Exists('$(PackagesDir)Microsoft.WindowsAppSDK.Base.2.0.4\build\native\Microsoft.WindowsAppSDK.Base.props')" />
+  <Import Project="$(PackagesDir)Microsoft.WindowsAppSDK.Foundation.2.3.12\build\native\Microsoft.WindowsAppSDK.Foundation.props" Condition="Exists('$(PackagesDir)Microsoft.WindowsAppSDK.Foundation.2.3.12\build\native\Microsoft.WindowsAppSDK.Foundation.props')" />
+  <Import Project="$(PackagesDir)Microsoft.WindowsAppSDK.InteractiveExperiences.2.1.9\build\native\Microsoft.WindowsAppSDK.InteractiveExperiences.props" Condition="Exists('$(PackagesDir)Microsoft.WindowsAppSDK.InteractiveExperiences.2.1.9\build\native\Microsoft.WindowsAppSDK.InteractiveExperiences.props')" />
+  <Import Project="$(PackagesDir)Microsoft.WindowsAppSDK.WinUI.2.3.9\build\native\Microsoft.WindowsAppSDK.WinUI.props" Condition="Exists('$(PackagesDir)Microsoft.WindowsAppSDK.WinUI.2.3.9\build\native\Microsoft.WindowsAppSDK.WinUI.props')" />
+  <PropertyGroup Label="Globals">
+    <CppWinRTOptimized>true</CppWinRTOptimized>
+    <CppWinRTRootNamespaceAutoMerge>true</CppWinRTRootNamespaceAutoMerge>
+    <MinimalCoreWin>true</MinimalCoreWin>
+    <ProjectGuid>{9D4A6E3F-5C7B-4A8D-AEBF-2C3D4E5F6A73}</ProjectGuid>
+    <ProjectName>Multivy</ProjectName>
+    <RootNamespace>Multivy</RootNamespace>
+    <TargetName>$(RootNamespace)</TargetName>
+    <DefaultLanguage>en-US</DefaultLanguage>
+    <MinimumVisualStudioVersion>16.0</MinimumVisualStudioVersion>
+    <AppContainerApplication>false</AppContainerApplication>
+    <AppxPackage>false</AppxPackage>
+    <ApplicationType>Windows Store</ApplicationType>
+    <ApplicationTypeRevision>10.0</ApplicationTypeRevision>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <!-- Windows 10 1809, the same floor as Kabelpost. -->
+    <WindowsTargetPlatformMinVersion>10.0.17763.0</WindowsTargetPlatformMinVersion>
+    <UseWinUI>true</UseWinUI>
+    <WinUISDKReferences>false</WinUISDKReferences>
+    <!-- A plain .exe rather than an MSIX package. -->
+    <WindowsPackageType>None</WindowsPackageType>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|ARM64">
+      <Configuration>Debug</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|ARM64">
+      <Configuration>Release</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset Condition="'$(VisualStudioVersion)' &gt;= '18.0'">v145</PlatformToolset>
+    <PlatformToolset Condition="'$(VisualStudioVersion)' &lt; '18.0'">v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+    <DesktopCompatible>true</DesktopCompatible>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Debug'" Label="Configuration">
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <LinkIncremental>true</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Release'" Label="Configuration">
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <!-- Beside the other projects' output, in a folder of its own: a WinUI
+         app ships a folder of runtime files, not one exe. -->
+    <OutDir>$(MSBuildThisFileDirectory)..\..\build\$(Platform)\$(Configuration)\Multivy\</OutDir>
+    <IntDir>$(MSBuildThisFileDirectory)..\..\build\obj\Multivy\$(Platform)\$(Configuration)\</IntDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <PrecompiledHeaderOutputFile>$(IntDir)pch.pch</PrecompiledHeaderOutputFile>
+      <WarningLevel>Level4</WarningLevel>
+      <LanguageStandard Condition="'$(VisualStudioVersion)' &gt;= '18.0'">stdcpp20</LanguageStandard>
+      <LanguageStandard Condition="'$(VisualStudioVersion)' &lt; '18.0'">stdcpp17</LanguageStandard>
+      <AdditionalOptions>%(AdditionalOptions) /bigobj /utf-8</AdditionalOptions>
+      <!-- Main.cpp decides between the tray host and the XAML UI, and
+           starts XAML itself for the UI. -->
+      <PreprocessorDefinitions>DISABLE_XAML_GENERATED_MAIN;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)..\Multivy.Core;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <AdditionalDependencies>d2d1.lib;dwrite.lib;oleaut32.lib;ole32.lib;dwmapi.lib;shell32.lib;shcore.lib;gdi32.lib;user32.lib;advapi32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Debug'">
+    <ClCompile>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Release'">
+    <ClCompile>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <Manifest Include="app.manifest" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="Multivy.rc" />
+    <ClInclude Include="AppIcon.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="pch.h" />
+    <ClInclude Include="CommandLine.h" />
+    <ClInclude Include="Host.h" />
+    <ClInclude Include="Link.h" />
+    <ClInclude Include="Probes.h" />
+    <ClInclude Include="Trace.h" />
+    <ClInclude Include="TrayIcon.h" />
+    <ClInclude Include="Native\Shell.h" />
+    <ClInclude Include="Native\Job.h" />
+    <ClInclude Include="Native\Launcher.h" />
+    <ClInclude Include="Native\Pins.h" />
+    <ClInclude Include="Native\StartMenu.h" />
+    <ClInclude Include="Native\Windows.h" />
+    <ClInclude Include="Native\Uia.h" />
+    <ClInclude Include="Native\InputWatch.h" />
+    <ClInclude Include="Native\Foreground.h" />
+    <ClInclude Include="AgentCursors.h" />
+    <ClInclude Include="Keeper.h" />
+    <ClInclude Include="FolderView.h" />
+    <ClInclude Include="Native\UnityHub.h" />
+    <ClInclude Include="Native\UnityBridge.h" />
+    <ClInclude Include="Native\Packaged.h" />
+    <ClInclude Include="Native\Programs.h" />
+    <ClInclude Include="Native\TestDesktop.h" />
+    <ClInclude Include="Native\Audio.h" />
+    <ClInclude Include="TakeOver.h" />
+    <ClInclude Include="Mcp\McpProcess.h" />
+    <ClInclude Include="Mcp\Tools.h" />
+    <ClInclude Include="InstancePage.xaml.h">
+      <DependentUpon>InstancePage.xaml</DependentUpon>
+    </ClInclude>
+    <ClInclude Include="InstanceWindow.xaml.h">
+      <DependentUpon>InstanceWindow.xaml</DependentUpon>
+    </ClInclude>
+    <ClInclude Include="Event.h" />
+    <ClInclude Include="Instances.h" />
+    <ClInclude Include="Services.h" />
+    <ClInclude Include="ShellIcons.h" />
+    <ClInclude Include="FlyoutWindow.xaml.h">
+      <DependentUpon>FlyoutWindow.xaml</DependentUpon>
+    </ClInclude>
+    <ClInclude Include="App.xaml.h">
+      <DependentUpon>App.xaml</DependentUpon>
+    </ClInclude>
+    <ClInclude Include="MainWindow.xaml.h">
+      <DependentUpon>MainWindow.xaml</DependentUpon>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml" />
+    <Page Include="MainWindow.xaml" />
+    <Page Include="FlyoutWindow.xaml" />
+    <Page Include="InstancePage.xaml" />
+    <Page Include="InstanceWindow.xaml" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="pch.cpp">
+      <PrecompiledHeader>Create</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="Host.cpp" />
+    <ClCompile Include="Link.cpp" />
+    <ClCompile Include="Main.cpp" />
+    <ClCompile Include="Probes.cpp" />
+    <ClCompile Include="TrayIcon.cpp" />
+    <ClCompile Include="Native\Shell.cpp" />
+    <ClCompile Include="Native\Job.cpp" />
+    <ClCompile Include="Native\Launcher.cpp" />
+    <ClCompile Include="Native\Pins.cpp" />
+    <ClCompile Include="Native\StartMenu.cpp" />
+    <ClCompile Include="Native\Windows.cpp" />
+    <ClCompile Include="Native\InputWatch.cpp" />
+    <ClCompile Include="Native\Foreground.cpp" />
+    <ClCompile Include="AgentCursors.cpp" />
+    <ClCompile Include="Keeper.cpp" />
+    <ClCompile Include="FolderView.cpp" />
+    <ClCompile Include="Native\UnityHub.cpp" />
+    <ClCompile Include="Native\UnityBridge.cpp" />
+    <ClCompile Include="Native\Packaged.cpp" />
+    <ClCompile Include="Native\Programs.cpp" />
+    <ClCompile Include="Native\TestDesktop.cpp" />
+    <ClCompile Include="Native\Audio.cpp" />
+    <ClCompile Include="TakeOver.cpp" />
+    <ClCompile Include="Mcp\McpProcess.cpp" />
+    <ClCompile Include="Mcp\Tools.cpp" />
+    <ClCompile Include="InstancePage.xaml.cpp">
+      <DependentUpon>InstancePage.xaml</DependentUpon>
+    </ClCompile>
+    <ClCompile Include="InstanceWindow.xaml.cpp">
+      <DependentUpon>InstanceWindow.xaml</DependentUpon>
+    </ClCompile>
+    <ClCompile Include="Instances.cpp" />
+    <ClCompile Include="Services.cpp" />
+    <ClCompile Include="ShellIcons.cpp" />
+    <ClCompile Include="FlyoutWindow.xaml.cpp">
+      <DependentUpon>FlyoutWindow.xaml</DependentUpon>
+    </ClCompile>
+    <ClCompile Include="App.xaml.cpp">
+      <DependentUpon>App.xaml</DependentUpon>
+    </ClCompile>
+    <ClCompile Include="MainWindow.xaml.cpp">
+      <DependentUpon>MainWindow.xaml</DependentUpon>
+    </ClCompile>
+    <ClCompile Include="$(GeneratedFilesDir)module.g.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <Midl Include="FlyoutWindow.idl">
+      <SubType>Code</SubType>
+      <DependentUpon>FlyoutWindow.xaml</DependentUpon>
+    </Midl>
+    <Midl Include="InstancePage.idl">
+      <SubType>Code</SubType>
+      <DependentUpon>InstancePage.xaml</DependentUpon>
+    </Midl>
+    <Midl Include="InstanceWindow.idl">
+      <SubType>Code</SubType>
+      <DependentUpon>InstanceWindow.xaml</DependentUpon>
+    </Midl>
+    <Midl Include="MainWindow.idl">
+      <SubType>Code</SubType>
+      <DependentUpon>MainWindow.xaml</DependentUpon>
+    </Midl>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+    <!-- Licence notices, shipped with the binaries as the licences require,
+         copied from each package so they cannot drift from its version. -->
+    <CopyFileToFolders Include="$(PackagesDir)Microsoft.WindowsAppSDK.WinUI.2.3.9\license.txt;$(PackagesDir)Microsoft.WindowsAppSDK.WinUI.2.3.9\NOTICE.txt">
+      <DestinationFolders>$(OutDir)licenses\WindowsAppSDK</DestinationFolders>
+    </CopyFileToFolders>
+    <CopyFileToFolders Include="$(PackagesDir)Microsoft.Windows.CppWinRT.3.0.260818.1\LICENSE">
+      <DestinationFolders>$(OutDir)licenses\CppWinRT</DestinationFolders>
+    </CopyFileToFolders>
+    <CopyFileToFolders Include="$(PackagesDir)Microsoft.Windows.ImplementationLibrary.1.0.260126.7\LICENSE;$(PackagesDir)Microsoft.Windows.ImplementationLibrary.1.0.260126.7\ThirdPartyNotices.txt">
+      <DestinationFolders>$(OutDir)licenses\WIL</DestinationFolders>
+    </CopyFileToFolders>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Multivy.Core\Multivy.Core.vcxproj">
+      <Project>{7B2E4C1D-3A5F-4E6B-8C9D-0A1B2C3D4E51}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+    <Import Project="$(PackagesDir)Microsoft.Web.WebView2.1.0.3719.77\build\native\Microsoft.Web.WebView2.targets" Condition="Exists('$(PackagesDir)Microsoft.Web.WebView2.1.0.3719.77\build\native\Microsoft.Web.WebView2.targets')" />
+    <Import Project="$(PackagesDir)Microsoft.Windows.CppWinRT.3.0.260818.1\build\native\Microsoft.Windows.CppWinRT.targets" Condition="Exists('$(PackagesDir)Microsoft.Windows.CppWinRT.3.0.260818.1\build\native\Microsoft.Windows.CppWinRT.targets')" />
+    <Import Project="$(PackagesDir)Microsoft.Windows.ImplementationLibrary.1.0.260126.7\build\native\Microsoft.Windows.ImplementationLibrary.targets" Condition="Exists('$(PackagesDir)Microsoft.Windows.ImplementationLibrary.1.0.260126.7\build\native\Microsoft.Windows.ImplementationLibrary.targets')" />
+    <Import Project="$(PackagesDir)Microsoft.Windows.SDK.BuildTools.10.0.28000.2705\build\Microsoft.Windows.SDK.BuildTools.targets" Condition="Exists('$(PackagesDir)Microsoft.Windows.SDK.BuildTools.10.0.28000.2705\build\Microsoft.Windows.SDK.BuildTools.targets')" />
+    <Import Project="$(PackagesDir)Microsoft.Windows.SDK.BuildTools.MSIX.1.7.251221100\build\Microsoft.Windows.SDK.BuildTools.MSIX.targets" Condition="Exists('$(PackagesDir)Microsoft.Windows.SDK.BuildTools.MSIX.1.7.251221100\build\Microsoft.Windows.SDK.BuildTools.MSIX.targets')" />
+    <Import Project="$(PackagesDir)Microsoft.WindowsAppSDK.Base.2.0.4\build\native\Microsoft.WindowsAppSDK.Base.targets" Condition="Exists('$(PackagesDir)Microsoft.WindowsAppSDK.Base.2.0.4\build\native\Microsoft.WindowsAppSDK.Base.targets')" />
+    <Import Project="$(PackagesDir)Microsoft.WindowsAppSDK.Foundation.2.3.12\build\native\Microsoft.WindowsAppSDK.Foundation.targets" Condition="Exists('$(PackagesDir)Microsoft.WindowsAppSDK.Foundation.2.3.12\build\native\Microsoft.WindowsAppSDK.Foundation.targets')" />
+    <Import Project="$(PackagesDir)Microsoft.WindowsAppSDK.InteractiveExperiences.2.1.9\build\native\Microsoft.WindowsAppSDK.InteractiveExperiences.targets" Condition="Exists('$(PackagesDir)Microsoft.WindowsAppSDK.InteractiveExperiences.2.1.9\build\native\Microsoft.WindowsAppSDK.InteractiveExperiences.targets')" />
+    <Import Project="$(PackagesDir)Microsoft.WindowsAppSDK.WinUI.2.3.9\build\native\Microsoft.WindowsAppSDK.WinUI.targets" Condition="Exists('$(PackagesDir)Microsoft.WindowsAppSDK.WinUI.2.3.9\build\native\Microsoft.WindowsAppSDK.WinUI.targets')" />
+  </ImportGroup>
+</Project>

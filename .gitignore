@@ -1,0 +1,12 @@
+# Build output and restored packages (build.ps1 recreates them)
+build/
+packages/
+tools/nuget.exe
+**/Generated Files/
+.vs/
+*.user
+
+# Test and spike output
+spike/out/
+__pycache__/
+*.pyc

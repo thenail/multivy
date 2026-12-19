@@ -1,0 +1,8 @@
+namespace Multivy
+{
+    [default_interface]
+    runtimeclass InstanceWindow : Microsoft.UI.Xaml.Window
+    {
+        InstanceWindow();
+    }
+}

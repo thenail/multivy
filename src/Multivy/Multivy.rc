@@ -1,0 +1,31 @@
+#include "AppIcon.h"
+
+// A placeholder drawn by tools\make-icon.ps1 until the real icon (M6).
+IDI_APP ICON "Assets/Multivy.ico"
+
+// The name Windows shows for the exe: Task Manager, the startup apps list,
+// and the file's properties. Without it they fall back to "Multivy.exe".
+1 VERSIONINFO
+FILEVERSION 0,1,0,0
+PRODUCTVERSION 0,1,0,0
+FILEOS 0x40004
+FILETYPE 0x1
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "FileDescription", "Multivy"
+            VALUE "ProductName", "Multivy"
+            VALUE "CompanyName", "nagel.se"
+            VALUE "FileVersion", "0.1.0.0"
+            VALUE "ProductVersion", "0.1.0.0"
+            VALUE "OriginalFilename", "Multivy.exe"
+            VALUE "InternalName", "Multivy"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END
