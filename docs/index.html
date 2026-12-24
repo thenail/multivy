@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multivy</title>
+<meta name="description" content="Multivy gives AI agents a window of their own to work in, out of your way. For Windows 10 and 11.">
+<meta property="og:title" content="Multivy: a place of their own for AI agents">
+<meta property="og:description" content="Drag in the programs an agent needs and carry on with your own work beside it. For Windows 10 and 11.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://thenail.github.io/multivy/">
+<link rel="icon" type="image/png" href="img/icon.png">
+<style>
+  :root {
+    --bg: #f3f3f3;
+    --surface: #ffffff;
+    --ink: #1b1b1b;
+    --ink-soft: #5d5d5d;
+    --line: #e5e5e5;
+    --accent: #005fb8;
+    --accent-ink: #ffffff;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .05), 0 8px 24px rgba(0, 0, 0, .07);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1f1f1f;
+      --surface: #2b2b2b;
+      --ink: #f3f3f3;
+      --ink-soft: #b4b4b4;
+      --line: #3a3a3a;
+      --accent: #60cdff;
+      --accent-ink: #000000;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .3);
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.55 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 56px 24px 72px; }
+  header { text-align: center; margin-bottom: 40px; }
+  header img { width: 88px; height: 88px; }
+  h1 { font: 600 40px/1.15 "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; margin: 12px 0 8px; }
+  .lead { font-size: 19px; color: var(--ink-soft); margin: 0 auto 24px; max-width: 34em; }
+  .button {
+    display: inline-block; padding: 10px 22px; border-radius: 6px;
+    background: var(--accent); color: var(--accent-ink); text-decoration: none; font-weight: 600;
+  }
+  .button:hover { opacity: .9; }
+  .shot { display: block; width: 100%; height: auto; border-radius: 8px; box-shadow: var(--shadow); margin: 8px 0 40px; }
+  section {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+    box-shadow: var(--shadow); padding: 8px 28px 20px; margin-bottom: 24px;
+  }
+  h2 { font-size: 20px; font-weight: 600; margin: 20px 0 8px; }
+  h3 { font-size: 16px; font-weight: 600; margin: 18px 0 4px; }
+  ul { padding-left: 1.2em; margin: 0; }
+  li { margin: 6px 0; }
+  p { margin: 8px 0; }
+  .soft { color: var(--ink-soft); }
+  a { color: var(--accent); }
+  footer { text-align: center; color: var(--ink-soft); font-size: 14px; margin-top: 32px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="img/icon.png" alt="">
+    <h1>Multivy</h1>
+    <p class="lead">A place of their own for AI agents, out of your way.</p>
+    <p class="soft">Coming to the Microsoft Store.</p>
+  </header>
+
+  <img class="shot" src="img/window.png" alt="A Multivy window with programs open inside it and a tab for each in the title bar">
+
+  <section>
+    <h2>What it does</h2>
+    <ul>
+      <li><strong>A window for each agent.</strong> Every start of Multivy opens a new, empty window. Drag in programs, shortcuts or windows that are already open.</li>
+      <li><strong>What runs there stays there.</strong> Its windows and dialogs open inside, off your taskbar.</li>
+      <li><strong>Your keyboard stays yours.</strong> When a program in there takes the focus without you clicking it, Multivy gives it back.</li>
+      <li><strong>For AI apps.</strong> An MCP server lets AI apps such as Claude Code use the programs in their window without your mouse or keyboard. Each agent has a cursor of its own that you can watch.</li>
+      <li><strong>Nothing is lost.</strong> Close the window and what was in it goes back to your desktop, still open.</li>
+    </ul>
+    <p class="soft">Multivy is not a security sandbox. Programs in it run as you, and can reach your files and the internet like any other program.</p>
+    <p class="soft">For Windows 11, and Windows 10 from version 1809. In English.</p>
+  </section>
+
+  <section id="privacy">
+    <h2>Privacy</h2>
+    <p>Multivy has no account, no analytics and no tracking. It makes no internet connections of its own, and never sends anything to its developer.</p>
+    <p class="soft">Last updated 24 December 2026</p>
+
+    <h3>What we collect</h3>
+    <p>Nothing. We cannot see who uses Multivy, how, or with which programs.</p>
+
+    <h3>What stays on your computer</h3>
+    <p>Multivy keeps these in its own folder in your Windows profile:</p>
+    <ul>
+      <li><strong>Your Multivy windows:</strong> their names, places and the programs you dropped into them.</li>
+      <li><strong>Settings.</strong></li>
+      <li><strong>A log</strong> of what Multivy did, for finding faults. It can contain names of programs and windows.</li>
+      <li><strong>The latest 500 things AI apps did</strong> through Multivy, so that you can check them.</li>
+    </ul>
+
+    <h3>Mouse and keyboard</h3>
+    <p>To tell your own clicks from a program taking the focus, Multivy notes which window a mouse click landed on. It is held in memory for about a second, and never stored or sent. Multivy does not record what you type.</p>
+
+    <h3>AI apps (MCP)</h3>
+    <p>AI apps that you connect to Multivy can see and use the programs in their Multivy window, including pictures of those windows and the text in them. They run on your PC, but may send what they see to their own online service. That is governed by the AI app's terms and privacy policy, not ours. Put only programs in a Multivy window that you want its agent to see.</p>
+
+    <h3>Programs you run in Multivy</h3>
+    <p>They are ordinary programs, and their own privacy policies apply to them.</p>
+
+    <h3>Microsoft Store</h3>
+    <p>If you install Multivy from the Microsoft Store, Microsoft handles the download and updates under its own privacy statement.</p>
+
+    <h3>Removing your data</h3>
+    <p>Uninstalling the Store version removes Multivy and what it kept. For other versions, also delete the folder %LOCALAPPDATA%\Multivy.</p>
+
+    <h3>Who we are, and your rights</h3>
+    <p>Multivy is made by nagel.se in Sweden. Because we hold no personal data about you, there is nothing for us to show, correct or delete. If you have a question about this statement, <a href="https://github.com/thenail/multivy/issues">ask on GitHub</a>. You can also complain to the Swedish Authority for Privacy Protection (IMY).</p>
+    <p>If Multivy's handling of data changes, this section changes first, with a new date at the top.</p>
+  </section>
+
+  <section id="support">
+    <h2>Support</h2>
+    <p>Found a problem, or have an idea? <a href="https://github.com/thenail/multivy/issues">Open an issue on GitHub</a>.</p>
+  </section>
+
+  <footer>Multivy &middot; <a href="#privacy">Privacy</a> &middot; <a href="#support">Support</a></footer>
+</main>
+</body>
+</html>
